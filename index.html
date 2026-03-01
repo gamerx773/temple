@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Temple of Nano: Mobile Pro</title>
+    <style>
+        body { margin: 0; background: #05050a; color: #00f2ff; overflow: hidden; font-family: 'Courier New', monospace; touch-action: none; user-select: none; }
+        canvas { display: block; }
+        #overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 1000; text-align: center;
+        }
+        .hud { position: absolute; top: 15px; width: 100%; display: flex; justify-content: space-around; font-size: 1.2rem; z-index: 10; pointer-events: none; }
+        
+        /* MOBILE CONTROLS */
+        .ctrl-zone { position: absolute; bottom: 30px; width: 100%; height: 150px; z-index: 500; display: flex; justify-content: space-between; padding: 0 30px; box-sizing: border-box; }
+        .joy-base { width: 100px; height: 100px; background: rgba(255,255,255,0.1); border: 2px solid #00f2ff; border-radius: 50%; position: relative; }
+        .joy-stick { width: 40px; height: 40px; background: #00f2ff; border-radius: 50%; position: absolute; top: 30px; left: 30px; }
+        .jump-btn { width: 100px; height: 100px; background: rgba(255,0,85,0.2); border: 3px solid #ff0055; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #ff0055; }
+        
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div class="hud">
+        <div>CLEANED: <span id="sc">0</span></div>
+        <div>TOOL: <span id="tool">BASIC</span></div>
+    </div>
+
+    <div id="overlay" onclick="boot()">
+        <h1>TEMPLE OF NANO</h1>
+        <p>MOBILE EDITION</p>
+        <div style="padding:20px; border:2px solid #00f2ff; margin-top:20px;">TAP TO START</div>
+    </div>.
+
+    <div id="controls" class="ctrl-zone hidden">
+        <div class="joy-base" id="joyBase">
+            <div class="joy-stick" id="joyStick"></div>
+        </div>
+        <div class="jump-btn" id="jumpBtn">JUMP</div>
+    </div>
+
+    <canvas id="c"></canvas>
+
+    <script>
+        const canvas = document.getElementById
